@@ -1,0 +1,16 @@
+[
+  {
+    "id": "travel-planner",
+    "name": {"en": "Trip planner", "zh-CN": "旅行计划"},
+    "summary": {"en": "A little room for your next adventure.", "zh-CN": "把行程、灵感和待办放在一起。"},
+    "description": {
+      "en": "Plan a trip at your own pace. Add places, arrange days and keep a packing list in one quiet workspace.\nYour itinerary is saved privately on your own Host through the Space SDK. Ask Go Bot to adapt this Space whenever your plans change.",
+      "zh-CN": "按照自己的节奏安排旅行。记录想去的地方、整理每日行程，出发前再检查打包清单。\n行程通过 Space SDK 保存在你自己的 Host 中。随时可以在会话中让 Go Bot 修改这个空间。"
+    },
+    "type": "travel",
+    "maintainer": "Go Bot",
+    "license": "MIT",
+    "build": {"command": ["node", "build.mjs"], "output": "dist"},
+    "screenshots": ["market/cover.png"]
+  }
+]

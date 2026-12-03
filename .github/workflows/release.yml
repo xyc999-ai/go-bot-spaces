@@ -1,0 +1,50 @@
+name: Publish Space
+on:
+  workflow_dispatch:
+    inputs:
+      space:
+        description: Public Space ID from spaces.json
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: publish-space-catalog
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read pinned toolchain
+        id: toolchain
+        run: node -e 'const t=require("./toolchain.json"); console.log("ref="+t.ref)' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: xyc999-ai/go-bot
+          ref: ${{ steps.toolchain.outputs.ref }}
+          path: .toolchain/go-bot
+          persist-credentials: false
+      - name: Prepare shared Host dependencies
+        run: |
+          npm --prefix .toolchain/go-bot/build/spaces ci --ignore-scripts --no-audit --no-fund
+          ln -s "$GITHUB_WORKSPACE/.toolchain/go-bot/build/spaces/node_modules" node_modules
+          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: npm test
+      - name: Build and publish complete package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPACE_ID: ${{ inputs.space }}
+        run: node scripts/publish.mjs "$SPACE_ID"
+      - name: Publish catalog after Release upload
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog.json
+          git commit -m 'chore(catalog): publish Space package'
+          git pull --rebase origin main
+          git push origin HEAD:main

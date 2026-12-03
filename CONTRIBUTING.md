@@ -1,0 +1,20 @@
+# Contributing
+
+Start from `main` on a topic branch. Use `feat(spaces): ...`, `fix(spaces): ...`
+or `docs: ...` commit and PR titles. Keep unrelated changes separate.
+
+Add an ordinary static browser application under `spaces/<public-id>/`. Add its
+English and Chinese display metadata, build command, output directory and real
+screenshots to `spaces.json`. IDs are stable lowercase words separated by hyphens.
+Do not add a special runtime manifest or impose an internal asset layout.
+
+The output must contain `index.html` and all code/media it needs, use relative
+asset URLs, and fit the Host's 512 MiB / 4096-file application limits. Keep source
+editable using normal tools. Use the Space SDK for private JSON and uploads.
+Build for phones first, test touch/keyboard interactions, and preview/check the
+application using tools appropriate to the project. Screenshots show the actual
+application. Preserve third-party licenses and attribution where applicable.
+
+Run `npm test` and `node scripts/pack.mjs <id>` before submitting. CI checks all
+registered applications, but publishing is a separate maintainer action. Do not
+commit build output, generated catalogs by hand, credentials or demo recordings.
