@@ -16,11 +16,11 @@
     "type": "travel",
     "maintainer": "Go Bot",
     "license": "MIT",
-    "sourceUrl": "https://github.com/xyc999-ai/go-bot-spaces/tree/fe65f7f4268c1f085694a3be4b0b90eaebf01c47/spaces/travel-planner",
-    "packageId": "travel-planner-fe65f7f4268c",
-    "packageUrl": "https://github.com/xyc999-ai/go-bot-spaces/releases/download/travel-planner-fe65f7f4268c/travel-planner.zip",
-    "size": 125631,
-    "assetBase": "https://github.com/xyc999-ai/go-bot-spaces/releases/download/travel-planner-fe65f7f4268c/",
+    "sourceUrl": "https://github.com/xyc999-ai/go-bot-spaces/tree/d958faf72920ba55a6964546c6327972db56bdb7/spaces/travel-planner",
+    "packageId": "travel-planner-d958faf72920",
+    "packageUrl": "https://github.com/xyc999-ai/go-bot-spaces/releases/download/travel-planner-d958faf72920/travel-planner.zip",
+    "size": 126372,
+    "assetBase": "https://github.com/xyc999-ai/go-bot-spaces/releases/download/travel-planner-d958faf72920/",
     "screenshots": [
       "cover.png"
     ]
