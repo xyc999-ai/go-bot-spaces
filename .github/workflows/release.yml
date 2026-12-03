@@ -17,6 +17,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/publish/')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,9 +32,21 @@ jobs:
           ref: ${{ steps.toolchain.outputs.ref }}
           path: .toolchain/go-bot
           persist-credentials: false
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-spaces-npm-${{ hashFiles('.toolchain/go-bot/build/spaces/package-lock.json') }}
       - name: Prepare shared Host dependencies
         run: |
-          npm --prefix .toolchain/go-bot/build/spaces ci --ignore-scripts --no-audit --no-fund
+          for attempt in 1 2 3; do
+            if npm --prefix .toolchain/go-bot/build/spaces ci --ignore-scripts --prefer-offline --no-audit --no-fund --fetch-timeout=60000 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "Dependency download failed; retrying ($attempt/3)."
+            sleep 5
+          done
           ln -s "$GITHUB_WORKSPACE/.toolchain/go-bot/build/spaces/node_modules" node_modules
           echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
       - run: npm test
