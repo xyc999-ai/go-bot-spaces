@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export async function definitions() {
-  const entries = JSON.parse(await readFile(path.join(root, 'spaces.json'), 'utf8'))
+  const entries = JSON.parse(await readFile(path.join(root, 'publish.json'), 'utf8'))
   const ids = new Set()
   for (const e of entries) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id) || ids.has(e.id) || !e.name?.en || !e.summary?.en || !e.build?.command?.length || !e.build.output || !e.screenshots?.length) throw Error('Invalid Space definition: ' + e.id)

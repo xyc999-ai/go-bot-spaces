@@ -7,7 +7,7 @@ installation becomes an ordinary, editable Space with independent private data.
 ## Repository
 
 - `spaces/<id>/`: ordinary application source; authors choose the layout and tools.
-- `spaces.json`: author-maintained display metadata and build configuration.
+- `publish.json`: author-maintained display metadata and build configuration.
 - `catalog.json`: generated market directory pointing to published Release assets.
 - `scripts/`: package validation, packaging and publication.
 
@@ -23,7 +23,9 @@ Merge reviewed source changes into `main`, then run **Publish Space** in Actions
 with a public Space ID. CI builds that application, packages it, uploads a GitHub
 Release, and only then commits its new entry to `catalog.json`. Existing entries
 remain available if a build or upload fails. Publication is explicit; normal
-commits and pull requests never publish packages.
+commits and pull requests never publish packages. For command-line publication,
+push an explicit tag `publish/<id>/<label>` pointing to the reviewed commit; it
+runs the same workflow.
 
 Release tags use `<id>-<source-commit>`; no manual application version bump is
 needed. Published assets are never replaced. The catalog lists the latest

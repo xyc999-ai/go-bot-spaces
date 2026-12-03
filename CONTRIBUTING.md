@@ -5,7 +5,7 @@ or `docs: ...` commit and PR titles. Keep unrelated changes separate.
 
 Add an ordinary static browser application under `spaces/<public-id>/`. Add its
 English and Chinese display metadata, build command, output directory and real
-screenshots to `spaces.json`. IDs are stable lowercase words separated by hyphens.
+screenshots to `publish.json`. IDs are stable lowercase words separated by hyphens.
 Do not add a special runtime manifest or impose an internal asset layout.
 
 The output must contain `index.html` and all code/media it needs, use relative

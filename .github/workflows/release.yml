@@ -1,9 +1,11 @@
 name: Publish Space
 on:
+  push:
+    tags: ['publish/*']
   workflow_dispatch:
     inputs:
       space:
-        description: Public Space ID from spaces.json
+        description: Public Space ID from publish.json
         required: true
         type: string
 permissions:
@@ -13,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/publish/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +41,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SPACE_ID: ${{ inputs.space }}
-        run: node scripts/publish.mjs "$SPACE_ID"
+        run: |
+          if [ -z "$SPACE_ID" ]; then
+            SPACE_ID="${GITHUB_REF_NAME#publish/}"
+            SPACE_ID="${SPACE_ID%%/*}"
+          fi
+          node scripts/publish.mjs "$SPACE_ID"
       - name: Publish catalog after Release upload
         run: |
           git config user.name 'github-actions[bot]'
