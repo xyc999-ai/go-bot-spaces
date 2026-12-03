@@ -10,6 +10,7 @@ test('public IDs are stable, package folders are transport-only, and source rema
   assert.ok(entries.some(e => e.id === 'travel-planner'))
   const result = await pack('travel-planner')
   const names = JSON.parse(execFileSync('python3', ['-c', 'import json,sys,zipfile; print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))', result.archive], { encoding: 'utf8' }))
+  assert.ok(names.includes('project/LICENSE'))
   assert.ok(names.includes('project/app.js'))
   assert.ok(names.includes('project/build.mjs'))
   assert.ok(names.includes('app/index.html'))

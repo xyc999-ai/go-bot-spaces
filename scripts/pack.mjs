@@ -52,6 +52,8 @@ export async function pack(id, { build = true } = {}) {
     const parts = path.relative(project, source).split(path.sep)
     return (output === project || source !== output && !source.startsWith(output + path.sep)) && !parts.some(name => ['node_modules', '.git', '.DS_Store'].includes(name) || name === '.env' || name.startsWith('.env.'))
   } })
+  try { await stat(path.join(stage, 'project', 'LICENSE')) }
+  catch (err) { if (err.code !== 'ENOENT') throw err; await cp(path.join(root, 'LICENSE'), path.join(stage, 'project', 'LICENSE')) }
   await checkTree(path.join(stage, 'project'))
   await cp(output, path.join(stage, 'app'), { recursive: true })
   const archive = path.join(dest, id + '.zip')
