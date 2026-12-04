@@ -6,12 +6,12 @@
       "zh-CN": "生长之城"
     },
     "summary": {
-      "en": "Watch an island city grow from daylight into a glowing skyline.",
-      "zh-CN": "看城市从浮岛生长，在暮色中点亮天际线。"
+      "en": "Watch an island city grow into a glowing skyline.",
+      "zh-CN": "看浮岛城市生长，点亮暮色中的天际线。"
     },
     "description": {
-      "en": "A procedural Three.js city with buildings, traffic, boats and a continuous arrival camera. Explore the skyline with orbit, street and day/night controls.\nIndependently implemented from the visual reference by @sonuv_dev; the reference video is not included. Each visit starts a new city sequence.",
-      "zh-CN": "楼宇、车流、行人和帆船随城市逐步出现，镜头从白昼建设推进至暮色街道。可切换自由全景、街道视角和昼夜。\n根据 @sonuv_dev 的视觉演示独立实现，未包含原视频。每次进入从头播放城市生长过程。"
+      "en": "Watch an island city grow from daylight into a glowing skyline, then explore from above or at street level. Visual reference: @sonuv_dev.",
+      "zh-CN": "看一座浮岛城市从白昼生长到灯火初上，自由切换全景与街道视角。视觉参考：@sonuv_dev。"
     },
     "maintainer": "Go Bot",
     "license": "MIT",
@@ -35,12 +35,12 @@
       "zh-CN": "云屿漫游"
     },
     "summary": {
-      "en": "Walk, jump and build on a quiet voxel island above the clouds.",
-      "zh-CN": "走进云海之上的体素浮岛，自由探索与搭建。"
+      "en": "Explore and build on an island above the clouds.",
+      "zh-CN": "漫游云上浮岛，自由探索与搭建。"
     },
     "description": {
-      "en": "Arrive through a cinematic island view, then explore on foot. Discover landmarks, sprint and jump, place blocks, and switch between daylight, sunset and stars. Progress stays private on your Host.\nAdapted from meow2149/voxel-hollow, with an explorer, camera journey, touch controls and Go Bot Space persistence. Original scene and library credits are retained.",
-      "zh-CN": "从浮岛全景丝滑进入角色视角。发现地标、奔跑跳跃、搭建方块，并切换晴日、落日与星夜。探索进度保存在自己的 Host。\n原始场景来自 meow2149/voxel-hollow，本项目增加角色探索、入场镜头、触屏控制和 Go Bot Space 存档，保留原作者及第三方库署名。"
+      "en": "Explore an island above the clouds, run and jump, and build with blocks. Original project: meow2149/voxel-hollow.",
+      "zh-CN": "在云海上的浮岛自由探索、奔跑跳跃，搭建属于自己的天地。原项目为 meow2149/voxel-hollow。"
     },
     "maintainer": "Go Bot",
     "license": "See SOURCE.md",
@@ -64,12 +64,12 @@
       "zh-CN": "传送门"
     },
     "summary": {
-      "en": "Throw a pair of portals and step through linked rooms.",
-      "zh-CN": "投出一对传送门，穿行于相连的房间。"
+      "en": "Throw portals and step between rooms.",
+      "zh-CN": "投出传送门，穿行于不同房间。"
     },
     "description": {
-      "en": "A real-time Three.js portal playground with four rooms, five portal-edge effects, movement and touch controls. All scanned textures ship with the application.\nAdapted from Adam Chernick / acher249, Codevember 2026 Day 29: Portal (MIT). CC0 textures are credited to Poly Haven and ambientCG.",
-      "zh-CN": "在实时 3D 场景中召唤、投掷和穿越传送门，体验四间房间、五种边缘效果与手机摇杆操作。所需贴图随应用完整发布。\n原作为 Adam Chernick / acher249 的 Codevember 2026 第 29 天 Portal，采用 MIT 许可。CC0 贴图来自 Poly Haven 和 ambientCG，保留原有署名。"
+      "en": "Throw a pair of portals and move freely between rooms. Original project: Portal by Adam Chernick.",
+      "zh-CN": "投出一对传送门，在不同房间之间自由穿行。原项目为 Adam Chernick 的 Portal。"
     },
     "maintainer": "Go Bot",
     "license": "MIT / CC0-1.0 textures",
@@ -93,12 +93,12 @@
       "en": "Skate Park"
     },
     "summary": {
-      "zh-CN": "在海边公园自由滑行、跳跃和探索。",
-      "en": "Cruise, jump and explore a seaside skate park."
+      "en": "Cruise, jump and try tricks in a seaside skate park.",
+      "zh-CN": "在海滨公园滑行、跳跃，挑战花式。"
     },
     "description": {
-      "zh-CN": "单人海滨滑板场，保留滑行、跳跃、花式、角色装扮和手机触屏操作。入口仅保留开始按钮，场景使用无文字的地球与抽象雕塑替换品牌元素。存档通过 Space SDK 保存在自己的 Host。\n原项目为 Shopify BFCM 2026 浏览器游戏。本项目从其浏览器客户端模块拆出游戏逻辑，改为独立 Vite 工程，移除在线及同浏览器联机与原站分析接入。原始游戏及素材归原作者所有；来源和第三方信息见项目 SOURCE.md。",
-      "en": "A single-player seaside park with skating, jumps, tricks, outfits and touch controls. A single start button opens the game; unlettered globe and sculpture models replace branded elements. Saves remain private on your Host through the Space SDK.\nAdapted from the Shopify BFCM 2026 browser game. Game logic was recovered from its delivered JavaScript modules and integrated into a standalone Vite project. Remote and cross-tab multiplayer and original analytics integration are removed. Original game and assets remain attributable to their authors; see SOURCE.md for provenance and third-party notices."
+      "en": "Skate through a seaside park, try tricks and jumps, and customize your look. Original project: Shopify BFCM 2026.",
+      "zh-CN": "在海滨滑板公园滑行、跳跃和挑战花式，也能搭配喜欢的装扮。原项目为 Shopify BFCM 2026。"
     },
     "maintainer": "Go Bot",
     "license": "See SOURCE.md",
@@ -122,12 +122,12 @@
       "zh-CN": "记账工作台"
     },
     "summary": {
-      "en": "Track income, spending and monthly trends.",
-      "zh-CN": "记录收支与每月变化"
+      "en": "Track everyday spending and see where your money goes.",
+      "zh-CN": "记录日常收支，看看钱花在哪里。"
     },
     "description": {
-      "en": "Manually track income and expenses, browse monthly records and see category and daily reports. Switch between English and Chinese. Your data stays private on your own Host. No Agent, plugin or external account is required.",
-      "zh-CN": "手动记录收入与支出，筛选月度明细，查看分类占比和每日收支。 支持中文与英文切换，数据私有保存在自己的 Host，不依赖 Agent、插件或外部账号。"
+      "en": "Track income and expenses, browse monthly transactions, and see where your money goes.",
+      "zh-CN": "随手记录收入与支出，查看每月账单和分类统计。"
     },
     "maintainer": "Go Bot",
     "license": "MIT / OFL-1.1 fonts",
@@ -152,12 +152,12 @@
       "zh-CN": "习惯打卡"
     },
     "summary": {
-      "en": "Build a rhythm for your everyday habits.",
-      "zh-CN": "把习惯融入每一天"
+      "en": "Check in each day and watch your habits take shape.",
+      "zh-CN": "每天打个卡，看见自己的坚持。"
     },
     "description": {
-      "en": "Build a simple routine with recurring habits, daily check-ins, calendar backfill and completion statistics. Switch between English and Chinese. Your data stays private on your own Host. No Agent, plugin or external account is required.",
-      "zh-CN": "为习惯安排重复日期，完成每日打卡，在日历中补签，查看连续天数和完成率。 支持中文与英文切换，数据私有保存在自己的 Host，不依赖 Agent、插件或外部账号。"
+      "en": "Plan daily habits, check in, and follow your progress with a calendar and simple stats.",
+      "zh-CN": "安排日常习惯，轻松打卡，用日历和统计看见自己的坚持。"
     },
     "maintainer": "Go Bot",
     "license": "MIT / OFL-1.1 fonts",
@@ -182,12 +182,12 @@
       "zh-CN": "旅行手帐"
     },
     "summary": {
-      "en": "Keep the little moments from every trip.",
-      "zh-CN": "收藏旅途中的点滴"
+      "en": "Keep your plans, photos and travel memories together.",
+      "zh-CN": "收藏行程与照片，留住旅途点滴。"
     },
     "description": {
-      "en": "Keep trips, day-by-day plans, photo memories and a packing checklist in your own travel notebook. Switch between English and Chinese. Your data stays private on your own Host. No Agent, plugin or external account is required.",
-      "zh-CN": "把多个旅程、每日行程、照片手帐与行李清单收进自己的旅行笔记。 支持中文与英文切换，数据私有保存在自己的 Host，不依赖 Agent、插件或外部账号。"
+      "en": "Keep itineraries, travel photos, and packing lists together, and revisit the moments from every trip.",
+      "zh-CN": "把行程安排、旅途照片和行李清单收进一本手帐，随时回看旅程中的点滴。"
     },
     "maintainer": "Go Bot",
     "license": "MIT / OFL-1.1 fonts / Unsplash cover photography",
