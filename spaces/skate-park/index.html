@@ -14,12 +14,20 @@
     <div id="root"></div>
     <div id="start-screen">
       <button id="start" aria-label="开始滑行">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
+        <svg class="start-play" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="54" r="42" fill="#28584b" />
           <circle cx="50" cy="47" r="42" fill="#e2f0cd" />
           <path d="M40 29L66 47 40 65Z" fill="#28584b" />
         </svg>
+        <span class="start-loading" hidden aria-hidden="true">
+          <svg class="loading-ring" viewBox="0 0 100 100">
+            <circle class="loading-track" cx="50" cy="50" r="42" />
+            <circle class="loading-progress" cx="50" cy="50" r="42" pathLength="100" />
+          </svg>
+          <span class="loading-value"><span id="loading-percent">0</span><span class="loading-unit">%</span></span>
+        </span>
       </button>
+      <span id="loading-label" hidden>加载中</span>
     </div>
     <div id="save-status" role="status"></div>
     <button id="retry-save" hidden>重试保存</button>

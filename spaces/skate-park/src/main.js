@@ -7,6 +7,11 @@ import { connectStorage, MemoryStorage } from "./storage.js";
 import { createSinglePlayer } from "./single-player.js";
 const start = document.querySelector("#start"),
   screen = document.querySelector("#start-screen"),
+  playIcon = document.querySelector(".start-play"),
+  loading = document.querySelector(".start-loading"),
+  percent = document.querySelector("#loading-percent"),
+  ring = document.querySelector(".loading-progress"),
+  loadingLabel = document.querySelector("#loading-label"),
   status = document.querySelector("#save-status"),
   retry = document.querySelector("#retry-save");
 let persistence,
@@ -19,14 +24,23 @@ function showStatus(state) {
 }
 retry.onclick = () => persistence?.flush().catch(() => {});
 function updateLoading(state) {
-  start.dataset.loading = state.stage === "loading" ? "true" : "";
+  const active = wantsPlay && state.stage !== "ready";
+  start.dataset.loading = active ? "true" : "";
+  playIcon.toggleAttribute("hidden", active);
+  loading.hidden = !active;
+  loadingLabel.hidden = !active;
+  if (active) {
+    const progress = Math.max(0, Math.min(99, Math.round(state.pct || 0)));
+    percent.textContent = String(progress);
+    ring.style.strokeDashoffset = String(100 - progress);
+    start.setAttribute("aria-label", `正在加载 ${progress}%`);
+  }
   if (wantsPlay && state.stage === "ready") screen.remove();
 }
 function play() {
   wantsPlay = true;
   start.disabled = true;
-  start.dataset.loading = "true";
-  start.setAttribute("aria-label", "正在载入");
+  updateLoading(game?.s.getState() ?? { stage: "loading", pct: 0 });
   if (!game) return;
   game.o();
   updateLoading(game.s.getState());
@@ -59,7 +73,7 @@ async function boot() {
     if (!wantsPlay) return;
     if (mode === "menu") {
       start.disabled = false;
-      start.dataset.loading = "";
+      updateLoading({ stage: "ready", pct: 100 });
       start.setAttribute("aria-label", "继续滑行");
       document.body.append(screen);
     } else if (game.s.getState().stage === "ready") screen.remove();
@@ -76,6 +90,11 @@ async function boot() {
   });
 }
 boot().catch((error) => {
-  status.textContent = "加载失败：" + error.message;
+  wantsPlay = false;
+  start.disabled = true;
+  updateLoading({ stage: "idle", pct: 0 });
+  loadingLabel.hidden = false;
+  loadingLabel.textContent = "加载失败，请重新打开";
+  start.setAttribute("aria-label", "加载失败");
   console.error(error);
 });

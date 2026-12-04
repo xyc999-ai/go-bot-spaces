@@ -19,12 +19,16 @@ body {
   place-items: center;
 }
 #start {
+  position: relative;
   width: 116px;
   height: 116px;
   border: 0;
   background: none;
   cursor: pointer;
   transition: transform 0.2s;
+}
+#start-screen [hidden] {
+  display: none;
 }
 #start:hover {
   transform: scale(1.08);
@@ -65,21 +69,56 @@ body {
   cursor: pointer;
 }
 
-#start[data-loading="true"] svg {
-  animation: loading-pulse 1.2s ease-in-out infinite;
+.start-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.loading-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.loading-ring circle {
+  fill: none;
+  stroke: #28584b;
+  stroke-width: 3;
+}
+.loading-track {
+  opacity: 0.14;
+}
+.loading-progress {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  stroke-linecap: round;
+}
+.loading-value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  color: #28584b;
+  font-size: 25px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.8px;
+}
+.loading-unit {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#loading-label {
+  position: absolute;
+  top: calc(50% + 66px);
+  color: #28584b;
+  opacity: 0.7;
+  font-size: 13px;
+  font-weight: 400;
 }
 #start:disabled {
   cursor: progress;
 }
-@keyframes loading-pulse {
-  50% {
-    opacity: 0.45;
-    transform: scale(0.94);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #start[data-loading="true"] svg {
-    animation: none;
-    opacity: 0.6;
-  }
+#start[data-loading="true"]:hover,
+#start[data-loading="true"]:active {
+  transform: none;
 }
