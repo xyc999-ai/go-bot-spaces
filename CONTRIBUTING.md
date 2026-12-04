@@ -8,6 +8,11 @@ English and Chinese display metadata, build command, output directory and real
 screenshots to `publish.json`. IDs are stable lowercase words separated by hyphens.
 Do not add a special runtime manifest or impose an internal asset layout.
 
+Spaces do not have market categories. The optional `icon` field selects a
+monochrome list icon: `wallet`, `calendar`, `map`, `gamepad`, `layers` or `book`.
+Missing or unknown names use `layers`. Screenshots remain available for the
+Web/Desktop market; the mobile market uses a text list without screenshots.
+
 The output must contain `index.html` and all code/media it needs, use relative
 asset URLs, and fit the Host's 512 MiB / 4096-file application limits. Keep source
 editable using normal tools. Use the Space SDK for private JSON and uploads.

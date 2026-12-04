@@ -25,14 +25,23 @@ environment or install the project's declared dependencies normally.
 | `spaces/cloud-isles` | 云屿漫游 | Cloud Isles |
 | `spaces/skate-park` | 滑板公园 | Skate Park |
 | `spaces/portal` | 传送门 | Portal |
+| `spaces/money-desk` | 记账工作台 | Money Desk |
+| `spaces/habit-tracker` | 习惯打卡 | Habit Tracker |
+| `spaces/travel-journal` | 旅行手帐 | Travel Journal |
 
-All four 3D applications are ordinary Vite source projects. CI runs each project's
+All applications are ordinary Vite source projects. CI runs each project's
 locked dependency install, optional tests and build, then packages its complete
 `dist` with the editable source. GLB models, WASM decoders, images, fonts and audio
 are packaged like other application files; Three.js requires no separate CI mode.
 Project-specific dependency versions are pinned in each `package-lock.json`.
 Source listings in `publish.json` become market entries only after an explicit
 successful Release; `catalog.json` remains the published directory.
+
+The three everyday applications have a persistent Chinese/English toggle, independent
+private JSON data, phone and desktop layouts, and no Agent or plugin business
+integration. Money Desk tracks manual CNY entries; Habit Tracker provides check-ins
+and calendar backfill; Travel Journal keeps itineraries, photo memories and packing.
+Fresh installations do not include the sample data used in market screenshots.
 
 See each project's `SOURCE.md` and `LICENSE` for provenance and third-party terms.
 The repository license does not relicense third-party projects or media.
