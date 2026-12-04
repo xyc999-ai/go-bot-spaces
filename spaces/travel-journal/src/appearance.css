@@ -1,0 +1,720 @@
+/* Refinement from the reference: a clear landscape under one light frosted sheet. */
+.travel-backdrop > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transform-origin: center;
+  filter: none;
+  object-position: center;
+}
+.travel-backdrop > span {
+  position: absolute;
+  inset: 0;
+  background: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.travel-topbar .language,
+.travel-brand > span,
+.trip-backbar .icon-button {
+  -webkit-backdrop-filter: blur(7px) saturate(1.05);
+  backdrop-filter: blur(7px) saturate(1.05);
+}
+.trip-filters .search-field input {
+  -webkit-backdrop-filter: blur(9px) saturate(1.08);
+  backdrop-filter: blur(9px) saturate(1.08);
+}
+.trip-chips > button {
+  -webkit-backdrop-filter: blur(7px) saturate(1.05);
+  backdrop-filter: blur(7px) saturate(1.05);
+}
+.trip-card-bottom {
+  -webkit-backdrop-filter: blur(8px) saturate(1.05);
+  backdrop-filter: blur(8px) saturate(1.05);
+}
+.trip-status {
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  background: #13221988;
+}
+.day-selector button,
+.activity-card,
+.journal-card,
+.packing-summary,
+.packing-list {
+  -webkit-backdrop-filter: blur(9px) saturate(1.05);
+  backdrop-filter: blur(9px) saturate(1.05);
+}
+.journal-card .journal-card-copy {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.activity-card .icon-button,
+.journal-card-date .icon-button,
+.packing-illustration {
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.modal {
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+  backdrop-filter: blur(16px) saturate(1.05);
+}
+.modal::backdrop {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+:root {
+  font-family: "Urbanist Variable", "Noto Sans SC Variable", sans-serif;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.travel-brand strong {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #d9ddd1;
+}
+.trips-heading h1 {
+  font-family: "Urbanist Variable", "Noto Sans SC Variable", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.trip-card-copy h2,
+.trip-hero-copy h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.trip-card-copy > span,
+.trip-card-meta,
+.trip-hero-meta {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.trip-card-bottom {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.trip-filters .search-field input {
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.trip-chips > button {
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.detail-nav button,
+.day-selector button,
+.primary,
+.secondary {
+  font-weight: 500;
+}
+.journal-card p,
+.activity-note {
+  font-weight: 400;
+}
+:lang(zh-CN) .trips-heading h1 {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+:lang(zh-CN) .trip-card-copy h2,
+:lang(zh-CN) .trip-hero-copy h1 {
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+:lang(zh-CN) .trip-card-copy > span,
+:lang(zh-CN) .trip-card-meta,
+:lang(zh-CN) .trip-hero-meta {
+  font-weight: 350;
+  letter-spacing: 0.015em;
+}
+:lang(zh-CN) .trip-chips > button,
+:lang(zh-CN) .trip-filters .search-field input {
+  font-weight: 350;
+  letter-spacing: 0.015em;
+}
+@media (max-width: 600px) {
+  .trips-heading {
+    margin-bottom: 23px;
+  }
+  .trips-heading h1 {
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+  .travel-brand strong {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .trip-filters {
+    margin-bottom: 20px;
+  }
+  .trip-chips > button {
+    font-size: 0.8125rem;
+    min-height: 45px;
+    padding: 11px 14px;
+  }
+  .trip-filters .search-field input {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .trip-card-copy h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .trip-card-copy > span {
+    font-size: 0.75rem;
+  }
+  .trip-card-meta {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .trip-card-bottom {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .trip-card-bottom small {
+    font-size: 0.75rem;
+  }
+  .trip-hero-copy h1 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .travel-footer {
+    margin-top: 8px;
+  }
+  :lang(zh-CN) .trips-heading h1 {
+    font-size: 1.3125rem;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+  }
+  :lang(zh-CN) .trip-card-copy h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+  }
+  :lang(zh-CN) .trip-card-copy > span {
+    font-size: 0.75rem;
+    font-weight: 350;
+  }
+  :lang(zh-CN) .trip-card-meta {
+    font-size: 0.6875rem;
+    font-weight: 350;
+    line-height: 1.7;
+  }
+  :lang(zh-CN) .trip-card-bottom {
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  :lang(zh-CN) .trip-chips > button {
+    font-size: 0.75rem;
+    font-weight: 350;
+  }
+  :lang(zh-CN) .trip-hero-copy h1 {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+}
+@media (max-width: 355px) {
+  .trip-card-copy h2 {
+    font-size: 1.625rem;
+  }
+  :lang(zh-CN) .trip-card-copy h2 {
+    font-size: 1.375rem;
+  }
+  .trip-chips > button {
+    padding: 10px 13px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Glass stays nearly colorless; the landscape supplies its dark and warm areas. */
+.trip-filters .search-field input {
+  height: 54px;
+  min-height: 54px;
+  background: linear-gradient(135deg, #ffffff0b, #ffffff02);
+  border: 1px solid #ffffff24;
+  border-top-color: #ffffff2e;
+  border-bottom-color: #ffffff18;
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 #ffffff10,
+    inset 0 -1px 0 #ffffff04,
+    0 4px 12px #00000004;
+  -webkit-backdrop-filter: blur(4px) saturate(1.12);
+  backdrop-filter: blur(4px) saturate(1.12);
+}
+.trip-filters .search-field > svg {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+}
+.trip-chips > button {
+  min-height: 48px;
+  background: linear-gradient(135deg, #ffffff07, #ffffff02);
+  border: 1px solid #ffffff2b;
+  border-top-color: #ffffff33;
+  border-bottom-color: #ffffff20;
+  box-shadow:
+    inset 0 1px 0 #ffffff0c,
+    inset 0 -1px 0 #ffffff03,
+    0 2px 8px #00000003;
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  backdrop-filter: blur(3px) saturate(1.1);
+}
+.trip-chips > button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #ffffff09, #ffffff03);
+  border-color: #ffffff45;
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    inset 0 -1px 0 #ffffff04;
+}
+.travel-topbar .language,
+.travel-brand > span,
+.trip-backbar .icon-button,
+.carousel-arrow > span {
+  background: linear-gradient(140deg, #ffffff06, #ffffff01);
+  border: 1px solid #ffffff26;
+  box-shadow: inset 0 1px 0 #ffffff0b;
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  backdrop-filter: blur(3px) saturate(1.1);
+}
+.trip-card-bottom {
+  background: linear-gradient(135deg, #ffffff12, #ffffff07);
+  border: 1px solid #ffffff27;
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    inset 0 -1px 0 #00000007;
+  -webkit-backdrop-filter: blur(6px) saturate(1.08);
+  backdrop-filter: blur(6px) saturate(1.08);
+}
+/* Bring the app's existing controls into the reference's compact two-line header. */
+@media (max-width: 600px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    position: relative;
+    padding: 24px 20px 0;
+    min-height: 42px;
+  }
+  .travel-shell:not(.trip-open) .travel-brand > span {
+    display: none;
+  }
+  .travel-shell:not(.trip-open) .travel-brand strong {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #c6c9bc;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    position: absolute;
+    right: 77px;
+    top: 54px;
+    z-index: 2;
+  }
+  .travel-content:not(.detail-content) {
+    padding-top: 12px;
+  }
+  .trips-heading {
+    margin-bottom: 22px;
+    min-height: 44px;
+  }
+  .trip-filters {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .carousel-heading {
+    margin-bottom: 13px;
+  }
+}
+/* CJK data keeps its intended weight even when the interface is in English. */
+.trip-card-copy h2[data-cjk="true"] {
+  font-family: "Noto Sans SC Variable", "Urbanist Variable", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+}
+.trip-hero-copy h1[data-cjk="true"] {
+  font-family: "Noto Sans SC Variable", "Urbanist Variable", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  .trip-card-copy h2[data-cjk="true"] {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .trip-hero-copy h1[data-cjk="true"] {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+}
+@media (max-width: 355px) {
+  .trip-card-copy h2[data-cjk="true"] {
+    font-size: 1.375rem;
+  }
+}
+.trip-slide > .trip-card::after {
+  background: linear-gradient(0deg, #101615eb 0%, #1016157a 31%, #10161508 70%);
+}
+/* A fuller photo outline and a tighter inset for the inner glass action. */
+.trip-slide > .trip-card {
+  border-radius: 38px;
+  border-color: #ffffff17;
+  box-shadow: 0 10px 25px #00000016;
+}
+.trip-slide .trip-card-copy {
+  padding: 23px 21px 12px;
+}
+.trip-slide .trip-card-bottom {
+  border-radius: 25px;
+  padding: 12px 15px;
+  margin-top: 18px;
+  min-height: 45px;
+}
+.carousel-arrow {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 6px;
+}
+@media (min-width: 701px) {
+  .trip-slide > .trip-card {
+    border-radius: 40px;
+  }
+  .trip-slide .trip-card-copy {
+    padding: 27px 25px 14px;
+  }
+  .trip-slide .trip-card-bottom {
+    margin-top: 22px;
+    padding: 14px 17px;
+  }
+}
+@media (max-width: 355px) {
+  .trip-slide > .trip-card {
+    border-radius: 33px;
+  }
+  .trip-slide .trip-card-copy {
+    padding: 21px 18px 11px;
+  }
+  .trip-slide .trip-card-bottom {
+    border-radius: 23px;
+  }
+}
+
+/* Phone rhythm measured from the reference, excluding the OS status bar. */
+@media (max-width: 600px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    min-height: 0;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    top: 45px;
+  }
+  .travel-content:not(.detail-content) {
+    padding-top: 0;
+  }
+  .trips-heading {
+    margin-bottom: 20px;
+  }
+  .trip-chips {
+    padding-block: 0;
+  }
+  .trip-filters {
+    gap: 20px;
+    margin-bottom: 13px;
+  }
+  .carousel-heading {
+    margin-bottom: 10px;
+  }
+  .trip-carousel {
+    --trip-card-height: 400px;
+  }
+  .trip-track {
+    padding-bottom: 22px;
+  }
+  .trip-slide .trip-card-copy {
+    padding: 20px 12px 11px;
+  }
+  .trip-slide .trip-card-copy h2 {
+    margin-top: 0;
+    margin-inline: 8px;
+  }
+  .trip-slide .trip-card-meta {
+    margin: 6px 8px 0;
+    gap: 9px;
+  }
+  .trip-slide .trip-card-bottom {
+    margin-top: 16px;
+    min-height: 45px;
+    padding: 11px 16px;
+  }
+}
+.trip-location-glass,
+.trip-slide .trip-status {
+  position: absolute;
+  top: 11px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid #ffffff24;
+  border-radius: 24px;
+  color: #f6f3ee;
+  background: linear-gradient(135deg, #ffffff10, #ffffff03);
+  box-shadow: inset 0 1px 0 #ffffff12;
+  -webkit-backdrop-filter: blur(6px) saturate(1.08);
+  backdrop-filter: blur(6px) saturate(1.08);
+}
+.trip-location-glass {
+  left: 10px;
+  gap: 7px;
+  padding-inline: 12px;
+  max-width: calc(100% - 80px);
+  font-size: 12px;
+  font-weight: 400;
+}
+.trip-location-glass > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trip-location-glass > svg {
+  flex-shrink: 0;
+}
+.trip-slide .trip-status {
+  left: auto;
+  right: 10px;
+  width: 44px;
+  padding: 0;
+}
+:lang(zh-CN) .trip-location-glass {
+  font-weight: 350;
+}
+@media (max-width: 355px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    padding-inline: 16px;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    right: 72px;
+  }
+  .trip-carousel {
+    --trip-card-height: 380px;
+  }
+  .trip-slide .trip-card-copy {
+    padding: 18px 11px 10px;
+  }
+  .trip-slide .trip-card-meta {
+    font-size: 0.6875rem;
+    gap: 7px;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* A real global dock completes the composition; the card fits the space above it. */
+.travel-shell:not(.trip-open) {
+  padding-bottom: 110px;
+}
+.travel-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  width: 268px;
+  height: 66px;
+  border-radius: 38px;
+  border: 1px solid #ffffff22;
+  background: linear-gradient(135deg, #ffffff12, #ffffff06);
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 7px 25px #00000020;
+  -webkit-backdrop-filter: blur(12px) saturate(1.08);
+  backdrop-filter: blur(12px) saturate(1.08);
+}
+.travel-dock button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 54px;
+  border: 1px solid #ffffff0e;
+  border-radius: 30px;
+  color: #efede5;
+  background: #ffffff04;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.travel-dock button > span {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.travel-dock button[aria-current="page"] {
+  background: #ff8736;
+  color: #fff8ef;
+  border-color: #ff9f64;
+  box-shadow: inset 0 1px 0 #ffffff30;
+}
+.travel-dock button:hover:not([aria-current]) {
+  background: #ffffff10;
+}
+.travel-dock button:active {
+  background: #ffffff18;
+}
+.travel-dock button[aria-current="page"]:active {
+  background: #f29656;
+}
+@media (max-width: 600px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    padding-top: 48px;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    top: 69px;
+  }
+  .trip-carousel {
+    --trip-card-width: min(78vw, 340px);
+    --trip-card-height: clamp(340px, calc(100svh - 424px), 500px);
+  }
+  .trip-track {
+    padding-bottom: 14px;
+  }
+  .travel-content:not(.detail-content) {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 355px) {
+  .travel-dock {
+    width: 250px;
+  }
+}
+@media (max-height: 740px) and (max-width: 600px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    padding-top: 24px;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    top: 45px;
+  }
+  .trip-carousel {
+    --trip-card-height: clamp(240px, calc(100svh - 403px), 420px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-dock button {
+    transition: none;
+  }
+}
+/* Reference-like circular dock items and the complete header/card/dock rhythm. */
+.travel-dock {
+  width: 128px;
+  height: 66px;
+  padding: 4px;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  justify-content: space-between;
+  gap: 0;
+}
+.travel-dock button {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  gap: 2px;
+}
+@media (max-width: 600px) and (min-height: 741px) {
+  .travel-shell:not(.trip-open) .travel-topbar {
+    padding-top: 64px;
+  }
+  .travel-shell:not(.trip-open) .travel-topbar > .heading-actions {
+    top: 66px;
+  }
+  .travel-shell:not(.trip-open) .trips-heading {
+    margin-bottom: 10px;
+  }
+  .travel-shell:not(.trip-open) .trips-heading > .primary {
+    position: relative;
+    top: -22px;
+  }
+  .trip-carousel {
+    --trip-card-height: clamp(340px, calc(100svh - 434px), 500px);
+  }
+}
+
+@media (max-width: 800px) {
+  .heading-actions .save-state.error {
+    display: flex;
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 108px;
+    z-index: 8;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #253025f2;
+    border: 1px solid #ffffff32;
+    border-radius: 18px;
+    font-size: 0.875rem;
+    color: #fff0e1;
+  }
+  .heading-actions .save-state.error button {
+    min-height: 44px;
+    padding-inline: 12px;
+    color: #ffd0a8;
+  }
+}
+@media (max-width: 600px) {
+  .first-journey {
+    min-height: clamp(420px, calc(100svh - 250px), 680px);
+  }
+}
+
+@media (min-width: 601px) {
+  .travel-dock {
+    position: absolute;
+    top: 18px;
+    bottom: auto;
+    height: 72px;
+  }
+  .travel-shell:not(.trip-open) .topbar-note {
+    visibility: hidden;
+  }
+}
+
+.carousel-arrow > span > svg {
+  filter: drop-shadow(0 1px 1px #17200f99);
+}
+
+.travel-dock button[aria-current="page"] > svg {
+  filter: drop-shadow(0 1px 1px #75411b80);
+}
+@media (max-width: 600px) {
+  .travel-shell:not(.trip-open) {
+    padding-bottom: 106px;
+  }
+  .travel-shell[data-view="trips"]:not(.trip-open) {
+    padding-bottom: 90px;
+  }
+}

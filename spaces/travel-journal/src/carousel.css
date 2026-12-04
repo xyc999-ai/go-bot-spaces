@@ -1,0 +1,244 @@
+.trip-carousel {
+  --trip-card-width: min(78vw, 340px);
+  --trip-card-height: 410px;
+  --trip-gap: 16px;
+  margin-inline: -20px;
+  min-width: 0;
+}
+.carousel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 20px 16px;
+  min-height: 38px;
+}
+.carousel-heading h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  color: #f3f0e8;
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.carousel-count {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #e7e3d8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  margin-right: 5px;
+}
+.carousel-count > span {
+  color: #c2c3b6;
+}
+.carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.carousel-arrow > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #ffffff08;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  color: #e9e9dc;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.carousel-arrow svg {
+  stroke-width: 1.5;
+}
+.carousel-arrow:disabled {
+  opacity: 0.3;
+}
+.trip-track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--trip-gap);
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0 20px 29px;
+  touch-action: pan-x pan-y pinch-zoom;
+  outline-offset: -2px;
+  cursor: grab;
+}
+.trip-track::-webkit-scrollbar {
+  display: none;
+}
+.trip-track:after {
+  content: "";
+  flex: 0 0 max(0px, calc(100% - var(--trip-card-width) - var(--trip-gap)));
+  height: 1px;
+}
+.trip-track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+.trip-slide {
+  flex: 0 0 var(--trip-card-width);
+  width: var(--trip-card-width);
+  height: var(--trip-card-height);
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.trip-slide > .trip-card {
+  min-height: 0 !important;
+  height: 100%;
+  width: 100%;
+  transform: translate3d(0, var(--trip-lift, 0px), 0)
+    scale(var(--trip-scale, 1));
+  transform-origin: center top;
+  border-radius: 31px;
+  box-shadow: 0 12px 28px #0000001a;
+  backface-visibility: hidden;
+  transition: border-color 0.16s;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.trip-slide > .trip-card img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.trip-slide .trip-card-copy {
+  padding: 23px 22px;
+}
+.trip-slide .trip-card-copy h2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.trip-slide .trip-card-bottom {
+  margin-top: 19px;
+  padding: 12px 15px;
+  min-height: 45px;
+}
+.trip-slide .trip-card-meta {
+  font-size: 0.75rem;
+  gap: 9px;
+}
+:lang(zh-CN) .carousel-heading h2 {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+@media (min-width: 701px) {
+  .trip-carousel {
+    --trip-card-width: 370px;
+    --trip-card-height: 448px;
+  }
+  .trip-track {
+    --trip-gap: 23px;
+    padding-bottom: 35px;
+  }
+  .carousel-heading {
+    margin-bottom: 21px;
+  }
+  .carousel-heading h2 {
+    font-size: 1.125rem;
+  }
+  .carousel-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .carousel-arrow > span {
+    width: 36px;
+    height: 36px;
+  }
+  .carousel-count {
+    font-size: 0.8125rem;
+  }
+  .trip-slide .trip-card-copy {
+    padding: 27px;
+  }
+  .trip-slide .trip-card-meta {
+    font-size: 0.8125rem;
+    gap: 12px;
+  }
+  .trip-slide .trip-card-bottom {
+    margin-top: 23px;
+    padding: 14px 18px;
+  }
+  .trip-slide > .trip-card {
+    border-radius: 34px;
+  }
+}
+@media (min-width: 1200px) {
+  .trip-carousel {
+    --trip-card-width: 390px;
+    --trip-card-height: 465px;
+  }
+  .trip-track {
+    --trip-gap: 25px;
+  }
+}
+@media (max-width: 355px) {
+  .trip-carousel {
+    --trip-gap: 12px;
+    --trip-card-height: 390px;
+    margin-inline: -16px;
+  }
+  .carousel-heading {
+    margin-inline: 16px;
+  }
+  .trip-track {
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    gap: 12px;
+  }
+  .trip-track:after {
+    flex-basis: max(0px, calc(100% - var(--trip-card-width) - var(--trip-gap)));
+  }
+  .trip-slide .trip-card-copy {
+    padding: 20px 18px;
+  }
+  .trip-slide .trip-card-meta {
+    font-size: 0.6875rem;
+    gap: 7px;
+  }
+  .trip-slide > .trip-card {
+    border-radius: 27px;
+  }
+  .carousel-heading h2 {
+    font-size: 0.9375rem;
+  }
+  .carousel-arrow {
+    width: 36px;
+    min-width: 36px;
+  }
+  .carousel-count {
+    font-size: 0.6875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-track {
+    scroll-behavior: auto;
+  }
+  .trip-slide > .trip-card {
+    transform: none;
+    transition: none;
+  }
+}
