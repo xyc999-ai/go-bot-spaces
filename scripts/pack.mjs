@@ -37,7 +37,11 @@ export async function pack(id, { build = true } = {}) {
   if (!e) throw Error('Unknown Space: ' + id)
   const project = within(path.join(root, 'spaces'), id), output = within(project, e.build.output, true)
   if (build) {
-    try { await stat(path.join(project, 'package-lock.json')); execFileSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: project, stdio: 'inherit' }) } catch (err) { if (err.code !== 'ENOENT') throw err }
+    try { await stat(path.join(project, 'package-lock.json')); execFileSync('npm', ['ci', '--prefer-offline', '--no-audit', '--no-fund', '--fetch-timeout=60000', '--fetch-retry-mintimeout=1000', '--fetch-retry-maxtimeout=10000'], { cwd: project, stdio: 'inherit' }) } catch (err) { if (err.code !== 'ENOENT') throw err }
+    try {
+      const manifest = JSON.parse(await readFile(path.join(project, 'package.json'), 'utf8'))
+      if (manifest.scripts?.test) execFileSync('npm', ['test'], { cwd: project, stdio: 'inherit' })
+    } catch (err) { if (err.code !== 'ENOENT') throw err }
     const [command, ...args] = e.build.command
     execFileSync(command, args, { cwd: project, stdio: 'inherit' })
   }

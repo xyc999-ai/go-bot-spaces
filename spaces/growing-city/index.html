@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><link rel="icon" href="data:,"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11223b"><title>生长之城 · Growing City</title></head>
+<body><main id="scene" aria-label="实时 3D 体素城市，拖动可旋转，双指可缩放"></main>
+<aside class="stats" aria-label="城市统计"><div><label>YEAR</label><b id="year">2025</b></div><div><label>PEOPLE</label><b id="people">0</b></div><div><label>BUILDINGS</label><b id="buildings">0</b></div><div><label>CARS</label><b id="cars">0</b></div></aside>
+<div class="top-actions"><button id="help" aria-label="操作与还原说明">?</button></div>
+<div id="notice" role="status"></div>
+<section class="controls"><div class="modes"><div><button id="camera" aria-pressed="true">自动镜头</button><button id="overview">自由全景</button><button id="street">街道仰望</button><button id="light">自动昼夜</button></div></div></section>
+<dialog id="guide"><button id="close" aria-label="关闭说明">×</button><small>GROWING CITY / 生长之城</small><h1>从空岛到万家灯火</h1><p>默认沿 20 秒参考视频的节奏播放：白昼建城 → 暖色黄昏 → 进入街道 → 仰望夜色天际线。</p><p>「自由全景」支持拖动旋转、滚轮或双指缩放；「自动镜头」恢复自动运镜。</p><p class="credit">根据 <a href="https://x.com/sonuv_dev/status/2127245344522322125" target="_blank" rel="noopener">@sonuv_dev 的原视频 ↗</a> 逐段视觉重建，非原作源码。楼宇、地形与动画为实时生成，未声称逐像素一致。视角和昼夜控制为新增。每次打开从头播放，不保存城市进度。</p></dialog>
+<script type="module" src="/src/main.js"></script></body></html>

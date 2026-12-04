@@ -1,0 +1,85 @@
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: #cae5d7;
+}
+#start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: #cae5d7;
+  display: grid;
+  place-items: center;
+}
+#start {
+  width: 116px;
+  height: 116px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+#start:hover {
+  transform: scale(1.08);
+}
+#start:active {
+  transform: scale(0.96);
+}
+#start svg {
+  width: 100%;
+  height: 100%;
+}
+#save-status {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 14px system-ui;
+  color: white;
+  background: #28584be6;
+  border-radius: 8px;
+  z-index: 50000;
+  padding: 5px 10px;
+}
+#save-status:empty {
+  display: none;
+}
+#retry-save {
+  position: fixed;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50001;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #cae5d7;
+  color: #28584b;
+  cursor: pointer;
+}
+
+#start[data-loading="true"] svg {
+  animation: loading-pulse 1.2s ease-in-out infinite;
+}
+#start:disabled {
+  cursor: progress;
+}
+@keyframes loading-pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #start[data-loading="true"] svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}

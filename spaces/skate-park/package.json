@@ -1,0 +1,22 @@
+{
+  "name": "skate-park",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.20.0",
+    "three": "0.187.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "scheduler": "0.27.0",
+    "zustand": "5.0.11"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  }
+}

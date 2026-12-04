@@ -1,0 +1,18 @@
+{
+  "name": "cloud-isles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud Isles: an explorable voxel island for Go Bot Space",
+  "scripts": {
+    "build": "vite build --base=./",
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

@@ -36,7 +36,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.npm
-          key: ${{ runner.os }}-spaces-npm-${{ hashFiles('.toolchain/go-bot/build/spaces/package-lock.json') }}
+          key: ${{ runner.os }}-spaces-npm-${{ hashFiles('.toolchain/go-bot/build/spaces/package-lock.json', 'spaces/**/package-lock.json') }}
       - name: Prepare shared Host dependencies
         run: |
           for attempt in 1 2 3; do
