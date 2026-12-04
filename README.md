@@ -49,12 +49,16 @@ The repository license does not relicense third-party projects or media.
 ## Publish
 
 Merge reviewed source changes into `main`, then run **Publish Space** in Actions
-with a public Space ID. CI builds that application, packages it, uploads a GitHub
-Release, and only then commits its new entry to `catalog.json`. Existing entries
-remain available if a build or upload fails. Publication is explicit; normal
+with `all` (the default) to publish every application in `publish.json`, or enter
+a public Space ID to publish only that application. Leaving the input blank also
+means `all`. CI builds every selected application first, uploads a separate GitHub
+Release for each, and only then commits their entries to `catalog.json`. Existing
+entries remain available if a build or upload fails. A retry reuses complete
+Releases already uploaded for that source commit; it never replaces their assets.
+Publication is explicit; normal
 commits and pull requests never publish packages. For command-line publication,
 push an explicit tag `publish/<id>/<label>` pointing to the reviewed commit; it
-runs the same workflow.
+runs the same workflow. Use `publish/all/<label>` to publish all applications.
 
 Release tags use `<id>-<source-commit>`; no manual application version bump is
 needed. Published assets are never replaced. The catalog lists the latest
