@@ -17,6 +17,27 @@ use the Host's React, Three.js and `@go-bot/spaces` SDK; CI prepares those from 
 pinned Go Bot commit in `toolchain.json`. Locally, use the same shared dependency
 environment or install the project's declared dependencies normally.
 
+## Spaces
+
+| Source | 中文名 | English name |
+| --- | --- | --- |
+| `spaces/travel-planner` | 旅行计划 | Trip planner |
+| `spaces/growing-city` | 生长之城 | Growing City |
+| `spaces/cloud-isles` | 云屿漫游 | Cloud Isles |
+| `spaces/skate-park` | 滑板公园 | Skate Park |
+| `spaces/portal` | 传送门 | Portal |
+
+All four 3D applications are ordinary Vite source projects. CI runs each project's
+locked dependency install, optional tests and build, then packages its complete
+`dist` with the editable source. GLB models, WASM decoders, images, fonts and audio
+are packaged like other application files; Three.js requires no separate CI mode.
+Project-specific dependency versions are pinned in each `package-lock.json`.
+Source listings in `publish.json` become market entries only after an explicit
+successful Release; `catalog.json` remains the published directory.
+
+See each project's `SOURCE.md` and `LICENSE` for provenance and third-party terms.
+The repository license does not relicense third-party projects or media.
+
 ## Publish
 
 Merge reviewed source changes into `main`, then run **Publish Space** in Actions

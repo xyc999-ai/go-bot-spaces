@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-multiplayer="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#cae5d7" />
+    <link rel="icon" href="data:, " />
+    <title>滑板公园 · Skate Park</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="start-screen">
+      <button id="start" aria-label="开始滑行">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="54" r="42" fill="#28584b" />
+          <circle cx="50" cy="47" r="42" fill="#e2f0cd" />
+          <path d="M40 29L66 47 40 65Z" fill="#28584b" />
+        </svg>
+      </button>
+    </div>
+    <div id="save-status" role="status"></div>
+    <button id="retry-save" hidden>重试保存</button>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
