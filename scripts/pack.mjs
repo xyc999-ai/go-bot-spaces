@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { cp, lstat, mkdir, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { publicationTag } from './distribution.mjs'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export async function definitions() {
@@ -67,7 +68,7 @@ export async function pack(id, { build = true } = {}) {
   let commit = 'uncommitted'
   try { commit = execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim() } catch {}
   const packageId = id + '-' + commit.slice(0, 12)
-  const assetBase = `https://github.com/xyc999-ai/go-bot-spaces/releases/download/${packageId}/`
+  const assetBase = `https://github.com/xyc999-ai/go-bot-spaces/releases/download/${publicationTag('spaces', commit)}/`
   const names = new Set([id + '.zip'])
   const screenshots = []
   for (const source of e.screenshots) {
@@ -77,11 +78,14 @@ export async function pack(id, { build = true } = {}) {
     await cp(input, path.join(dest, name))
   }
   const { build: _, screenshots: __, ...metadata } = e
-  const entry = { ...metadata, sourceUrl: `https://github.com/xyc999-ai/go-bot-spaces/tree/${commit}/spaces/${id}`, packageId, packageUrl: assetBase + id + '.zip', size, assetBase, screenshots }
+  const entry = { ...metadata, sourceUrl: `https://github.com/xyc999-ai/go-bot-spaces/tree/${commit}/spaces/${id}`, packageId, packageUrl: assetBase + id + '.zip', size, assetsUrl: assetBase + 'assets.zip', screenshots }
   await writeFile(path.join(dest, 'entry.json'), JSON.stringify(entry, null, 2) + '\n')
   await rm(stage, { recursive: true })
   return { archive, directory: dest, entry, commit }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const result = await pack(process.argv[2]); console.log(result.archive)
+  const selected = process.argv[2] || 'all'
+  if (selected === 'all') {
+    for (const entry of await definitions()) console.log((await pack(entry.id)).archive)
+  } else console.log((await pack(selected)).archive)
 }

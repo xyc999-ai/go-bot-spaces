@@ -8,7 +8,7 @@ installation becomes an ordinary, editable Space with independent private data.
 
 - `spaces/<id>/`: ordinary application source; authors choose the layout and tools.
 - `publish.json`: author-maintained display metadata and build configuration.
-- `catalog.json`: generated market directory pointing to published Release assets.
+- `catalog.json` in each Release: generated complete market directory. The repository copy is the pre-batch bootstrap index.
 - `scripts/`: package validation, packaging and publication.
 
 Run `npm test`, then `node scripts/pack.mjs growing-city` to build an installable
@@ -48,17 +48,27 @@ The repository license does not relicense third-party projects or media.
 
 ## Publish
 
-Merge reviewed source changes into `main`, then run **Publish Space** in Actions
-with a public Space ID. CI builds that application, packages it, uploads a GitHub
-Release, and only then commits its new entry to `catalog.json`. Existing entries
-remain available if a build or upload fails. Publication is explicit; normal
-commits and pull requests never publish packages. For command-line publication,
-push an explicit tag `publish/<id>/<label>` pointing to the reviewed commit; it
-runs the same workflow.
+Merge reviewed source changes into `main`, then run **Publish Space** in Actions.
+Choose `all` (the default) to rebuild every application, or a public Space ID to
+rebuild just that project. Other application ZIPs and screenshots are copied from
+the previous publication without running their build tools. If no complete prior
+publication exists, publish `all` first. Pushing `publish/<label>` also runs a full
+publication. Normal commits and pull requests do not publish packages.
 
-Release tags use `<id>-<source-commit>`; no manual application version bump is
-needed. Published assets are never replaced. The catalog lists the latest
-published package for each public ID. Hosts do not update existing installations.
+Every publication produces **one** `spaces-<source-commit>-<run>` Release containing all
+application ZIPs, one `assets.zip` and one complete `catalog.json`. The directory
+is available at `releases/latest/download/catalog.json`; it is not committed back
+to the source branch. A draft becomes public and latest only after every file has
+uploaded. Retries resume incomplete drafts without overwriting uploaded assets.
+Published attachments are immutable. No manual application version is required;
+reused application packages retain their original source identity.
+
+`assets.zip` contains screenshots grouped by public ID, for example
+`money-desk/cover.png`. They are not separate Release attachments. The Host downloads
+and extracts this bundle on demand into `/tmp/go-bot/assets/spaces/`, outside account
+storage. Cache loss causes a redownload. Clients request images through their Host
+and Controller, without visiting repository image URLs. Hosts do not update existing
+Space installations when the catalog changes.
 
 The package has `project/` (source) and `app/` (complete static output containing
 `index.html`). These are transport folders only. Host installation places source

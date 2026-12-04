@@ -21,5 +21,7 @@ application using tools appropriate to the project. Screenshots show the actual
 application. Preserve third-party licenses and attribution where applicable.
 
 Run `npm test` and `node scripts/pack.mjs <id>` before submitting. CI checks all
-registered applications, but publishing is a separate maintainer action. Do not
+registered applications, but publishing is a separate maintainer action. A single-project publication reuses
+the other packages from the previous complete Release; all packages, assets.zip
+and the current catalog are published in one Release. Do not
 commit build output, generated catalogs by hand, credentials or demo recordings.

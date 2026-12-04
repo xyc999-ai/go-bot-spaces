@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       space:
-        description: Public Space ID from publish.json
-        required: true
+        description: Space to rebuild; other Spaces are copied from the previous Release
+        required: false
+        default: all
         type: string
 permissions:
   contents: write
@@ -17,7 +18,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/publish/')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,21 +51,8 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/.toolchain/go-bot/build/spaces/node_modules" node_modules
           echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
       - run: npm test
-      - name: Build and publish complete package
+      - name: Build selected Spaces and publish one complete Release
         env:
           GH_TOKEN: ${{ github.token }}
-          SPACE_ID: ${{ inputs.space }}
-        run: |
-          if [ -z "$SPACE_ID" ]; then
-            SPACE_ID="${GITHUB_REF_NAME#publish/}"
-            SPACE_ID="${SPACE_ID%%/*}"
-          fi
-          node scripts/publish.mjs "$SPACE_ID"
-      - name: Publish catalog after Release upload
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog.json
-          git commit -m 'chore(catalog): publish Space package'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          SPACE_ID: ${{ inputs.space || 'all' }}
+        run: node scripts/publish.mjs "$SPACE_ID"
