@@ -11,7 +11,7 @@ installation becomes an ordinary, editable Space with independent private data.
 - `catalog.json`: generated market directory pointing to published Release assets.
 - `scripts/`: package validation, packaging and publication.
 
-Run `npm test`, then `node scripts/pack.mjs travel-planner` to build an installable
+Run `npm test`, then `node scripts/pack.mjs growing-city` to build an installable
 ZIP under `.output/`. Python 3 and Node.js 22.12+ are required. Applications can
 use the Host's React, Three.js and `@go-bot/spaces` SDK; CI prepares those from the
 pinned Go Bot commit in `toolchain.json`. Locally, use the same shared dependency
@@ -21,7 +21,6 @@ environment or install the project's declared dependencies normally.
 
 | Source | 中文名 | English name |
 | --- | --- | --- |
-| `spaces/travel-planner` | 旅行计划 | Trip planner |
 | `spaces/growing-city` | 生长之城 | Growing City |
 | `spaces/cloud-isles` | 云屿漫游 | Cloud Isles |
 | `spaces/skate-park` | 滑板公园 | Skate Park |
@@ -61,7 +60,7 @@ install npm dependencies, or require a copy of `dist/` in the source workspace.
 Do not ship personal SDK data, uploaded content, account IDs, tokens, caches,
 `node_modules`, or private configuration. Application-owned media and defaults
 may be bundled. Runtime data and uploads use the ordinary Space SDK and remain
-private to each account. Public IDs such as `travel-planner` identify catalog
+private to each account. Public IDs such as `growing-city` identify catalog
 entries; local UUIDs identify independent installed instances.
 
 The first market supports installation only. Installed items have a disabled
