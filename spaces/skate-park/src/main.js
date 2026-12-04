@@ -16,7 +16,6 @@ const start = document.querySelector("#start"),
   retry = document.querySelector("#retry-save");
 let persistence,
   game,
-  failed = false,
   wantsPlay = false;
 function showStatus(state) {
   status.textContent =
@@ -39,10 +38,6 @@ function updateLoading(state) {
   if (wantsPlay && state.stage === "ready") screen.remove();
 }
 function play() {
-  if (failed) {
-    window.location.reload();
-    return;
-  }
   wantsPlay = true;
   start.disabled = true;
   updateLoading(game?.s.getState() ?? { stage: "loading", pct: 0 });
@@ -95,12 +90,11 @@ async function boot() {
   });
 }
 boot().catch((error) => {
-  failed = true;
   wantsPlay = false;
-  start.disabled = false;
+  start.disabled = true;
   updateLoading({ stage: "idle", pct: 0 });
   loadingLabel.hidden = false;
-  loadingLabel.textContent = "加载失败，点击重试";
-  start.setAttribute("aria-label", "重新加载");
+  loadingLabel.textContent = "加载失败，请重新打开";
+  start.setAttribute("aria-label", "加载失败");
   console.error(error);
 });
